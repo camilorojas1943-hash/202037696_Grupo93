@@ -8,8 +8,10 @@ CAUDAL_MAX = 18.0         # L/min, límite superior de la zona óptima
 CAUDAL_CRITICO = 25.0     # L/min, umbral de turbulencia destructiva
 LECTURAS_SOSTENIDAS = 3   # lecturas seguidas > 25 L/min para descartar el lote
 
-caudal = 8.0              # caudal inicial del lote (L/min). Prueba también con 30.0
-exceso_consecutivo = 0    # contador de lecturas seguidas por encima de 25 L/min
+# Caudal inicial del lote (L/min). Probar también con 30.0
+caudal = 8.0
+# Contador de lecturas seguidas por encima de 25 L/min
+exceso_consecutivo = 0
 
 for ciclo in range(1, MAX_CICLOS + 1):
     print(f"Ciclo {ciclo:02d} | Caudal: {caudal:5.2f} L/min | ", end="")
@@ -37,4 +39,5 @@ for ciclo in range(1, MAX_CICLOS + 1):
 
     caudal = round(caudal, 2)   # evita acumulación de error de punto flotante
 else:
-    print("Lote completado: se cumplieron los 50 ciclos de control sin descarte")
+    print("Lote completado: se cumplieron los 50 ciclos "
+          "de control sin descarte")
