@@ -2,9 +2,21 @@
 # Sensor: MPU-6050 (InvenSense) - Consulta segura del mapa de registros
 
 registro_mpu = {
-    "0x3B": {"register_name": "ACCEL_XOUT_H", "bit_mask": 0xFF, "sampling_rate": 1000},
-    "0x3D": {"register_name": "ACCEL_YOUT_H", "bit_mask": 0xFF, "sampling_rate": 1000},
-    "0x6B": {"register_name": "PWR_MGMT_1", "bit_mask": 0x40, "sampling_rate": 100},
+    "0x3B": {
+        "register_name": "ACCEL_XOUT_H",
+        "bit_mask": 0xFF,
+        "sampling_rate": 1000,
+    },
+    "0x3D": {
+        "register_name": "ACCEL_YOUT_H",
+        "bit_mask": 0xFF,
+        "sampling_rate": 1000,
+    },
+    "0x6B": {
+        "register_name": "PWR_MGMT_1",
+        "bit_mask": 0x40,
+        "sampling_rate": 100,
+    },
 }
 
 MAX_INTENTOS = 5   # control numérico del ciclo de búsqueda
@@ -29,14 +41,17 @@ print("=== CONSULTA DE REGISTROS MPU-6050 ===")
 print("Registros disponibles:", ", ".join(registro_mpu.keys()))
 
 for intento in range(1, MAX_INTENTOS + 1):
-    consulta = input(f"\n[{intento}/{MAX_INTENTOS}] Dirección o nombre (o 'salir'): ")
+    consulta = input(
+        f"\n[{intento}/{MAX_INTENTOS}] Dirección o nombre (o 'salir'): "
+    )
     if consulta.strip().lower() == "salir":
         print("Consulta finalizada por el usuario.")
         break
 
     direccion, datos = buscar_registro(consulta)
     if datos is None:
-        print(f"ERROR CONTROLADO: '{consulta}' no existe en el mapa del MPU-6050.")
+        print(f"ERROR CONTROLADO: '{consulta}' no existe "
+              "en el mapa del MPU-6050.")
         continue
 
     print(f"Registro {direccion}")
